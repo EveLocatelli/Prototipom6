@@ -28,7 +28,7 @@
   }
   header h1{margin:0 0 8px;font-size:28px;}
   header p{margin:0;opacity:0.9;font-size:15px;}
-  .container{max-width:720px;margin:0 auto;padding:40px 24px;}
+  .container{max-width:1080px;margin:0 auto;padding:40px 24px;}
   .section-label{font-size:12px;font-weight:700;color:var(--gray-dark);text-transform:uppercase;letter-spacing:0.5px;margin:0 0 16px;}
   .link-list{
     display:flex;
@@ -54,6 +54,7 @@
     transition:box-shadow 0.2s, transform 0.15s;
   }
   .link-list a:hover{box-shadow:0 8px 24px rgba(0,0,0,0.1);transform:translateY(-2px);}
+  @media(min-width:900px){.link-list{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}}
   .link-list a .arrow{color:var(--red);font-size:18px;flex-shrink:0;}
 </style>
 </head>
