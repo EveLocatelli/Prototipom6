@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="mdn-Theme mdn-Theme--claroLight">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planos para você – Protótipo</title>
+<!-- Mondrian Vanilla via CDN. Breakpoints: os do próprio Mondrian (mobile < 768px) -->
+<link rel="stylesheet" href="https://mondrian.claro.com.br/vanilla/reset.css">
+<link rel="stylesheet" href="https://mondrian.claro.com.br/tokens/claro-tokens-latest.custom-properties.css">
+<link rel="stylesheet" href="https://mondrian.claro.com.br/vanilla/mondrian-vanilla-6.60.0.css">
+<link rel="stylesheet" href="https://mondrian.claro.com.br/icons/mondrian-icons-latest.css">
+<style>
+body{background:#f8f8f8}
+.proto-page{background:#f8f8f8}
+a.mdn-Button{text-decoration:none}
+.proto-red{color:#da291c}.proto-mprod .mdn-Card-middle--multi-list-infos>.mdn-Icon{margin-right:10px;flex:none}.proto-div{border:0;border-top:1px solid #e3e3e3;margin:14px 0}.proto-mprod .mdn-Heading{margin-bottom:2px}
+a.mdn-Button.mdn-Button--global,a.mdn-Button.mdn-Button--global:visited,a.mdn-Button.mdn-Button--global span{color:#000!important}
+a.mdn-Button.mdn-Button--primaryInverse,a.mdn-Button.mdn-Button--primaryInverse:visited,a.mdn-Button.mdn-Button--primaryInverse span,a.mdn-Button.mdn-Button--primaryInverse em{color:#da291c!important}
+.mdn-Menu-top{display:none!important}
+.mdn-Heading{line-height:1.15}
+a.mdn-Button.mdn-Button--secondaryInverse,a.mdn-Button.mdn-Button--secondaryInverse:visited,a.mdn-Button.mdn-Button--secondaryInverse span{color:#fff!important}
+.proto-back,.proto-back *{color:#000!important;text-decoration:none!important}
+.proto-cat-t,.proto-cat-t *{color:#000!important}
+.proto-cat-ch{color:#000!important}
+.proto-cat,.proto-cat *{text-decoration:none!important}
+.proto-white{background:#fff}
+.proto-back{display:inline-flex;gap:8px;align-items:center;margin:24px 0 8px}
+.proto-ban3{display:block;margin:12px 0 10px}.proto-ban3 img{display:block;width:100%;height:auto;border-radius:8px}
+.proto-ban2{border-radius:8px;min-height:280px;background:radial-gradient(circle at 50% 100%,#d9341f 0,#7b0d0a 45%,#3a0504 100%);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:20px 40px;margin:12px 0 10px}
+.b-h{font-size:34px;font-weight:700;line-height:1.2}.b-pill{border:2px solid #ff4a3d;border-radius:30px;padding:0 12px}.b-s{margin-top:18px;font-size:18px}
+.b-card{display:flex;gap:8px;align-items:stretch}.b-top{background:#fff;color:#000;border:2px solid #ff4a3d;border-radius:8px;padding:10px 14px;min-width:240px}.b-top small{display:block;font-size:11px}.b-cols{display:flex;gap:16px;margin:6px 0}.b-cols b{display:block;font-size:20px;line-height:1.05}.b-str{border-top:1px solid #ddd;padding-top:6px;text-align:center}.b-str span{display:block;font-size:10px}
+.b-price{background:#6b0c09;border:2px solid #ff4a3d;border-radius:8px;padding:14px 18px;text-align:center}.b-v{font-size:22px;font-weight:700}.b-v b{font-size:48px}.b-lim{margin-top:10px;background:#fff;color:#b41e13;border-radius:6px;font-size:10px;font-weight:700;padding:5px 8px}
+.b-btn{background:#fdc41f;color:#000!important;border-radius:30px;padding:12px 26px;font-weight:500;text-decoration:none}
+.proto-cat-n{display:block;font-size:17px;font-weight:500;font-family:var(--mdn-font-family-heading,inherit)}.proto-cat-s{display:block;font-size:13px;margin:2px 0 8px}.proto-cat-p{display:block;font-size:13px}.proto-cat-p b{font-size:14px;font-weight:700}.b-price{align-self:center}
+.proto-cat{border-radius:8px}.proto-cat-ch{color:#000}
+@media(max-width:767px){.mdn-Menu-logo{content:url(https://mondrian.claro.com.br/brands/horizontal/inverse/minha-claro.svg)}.proto-ban2{padding:0;min-height:0;background:none;justify-content:center}.proto-ban2{padding:14px 10px;background:radial-gradient(circle at 50% 100%,#d9341f 0,#7b0d0a 60%,#3a0504 100%)}.proto-ban2 .b-l,.proto-ban2 .b-btn{display:none}.b-card{width:100%;gap:6px}.b-top{min-width:0;flex:1.2;padding:8px}.b-cols{gap:8px}.b-cols b{font-size:15px}.b-price{flex:1;padding:8px;background:#6b0c09}.b-v{font-size:14px;white-space:nowrap}.b-v b{font-size:30px}.b-lim{font-size:8px}}
+.proto-ban{border-radius:16px;min-height:200px;background:linear-gradient(110deg,#4a0806,#a8160d 60%,#da291c);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:30px 50px;margin:12px 0 10px}
+.proto-dots{display:flex;gap:14px;justify-content:center;margin:12px 0 28px}.proto-dots i{width:14px;height:14px;border:1px solid #777;border-radius:50%}.proto-dots i:first-child{border:4px solid var(--mdn-color-brand-primary-default,#da291c)}
+.proto-cats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:14px 0 56px}
+.proto-cat{background:#fff;border:1px solid #e3e3e3;border-radius:12px;padding:16px 20px;display:flex;align-items:center;gap:16px;min-height:80px;color:inherit;text-decoration:none}
+.proto-cat:hover{box-shadow:0 2px 10px rgba(0,0,0,.18)}.proto-cat-ic{color:var(--mdn-color-brand-primary-default,#da291c)}.proto-cat-t{flex:1}.proto-blk{display:block}
+@media(max-width:767px){.proto-ban{padding:20px;min-height:120px}.proto-cats{grid-template-columns:1fr}}
+</style>
+</head>
+<body class="mdn-Text mdn-Text--body">
+<header class="mdn-Menu mdn-Menu--public">
+<div class="mdn-Menu-main"><div class="mdn-Container"><nav class="mdn-Menu-content">
+<div class="mdn-Menu-content-left"><a class="mdn-Menu-logo-link" href="index.html" title="Início"><img class="mdn-Menu-logo" src="https://mondrian.claro.com.br/brands/horizontal/inverse/claro.svg" alt="Logo da Claro"></a></div>
+<div class="mdn-Menu-content-right"><ul class="mdn-Menu-list"><li class="mdn-Menu-list-item mdn-Menu-list-item-button"><div class="mdn-Menu-list-item-link mdn-Menu-list-item-link-button"><a class="mdn-Button mdn-Button--primaryInverse mdn-Button--iconText mdn-Button--sm mdn-Menu-main-event mdn-Menu-main-action" href="#" onclick="return false"><em class="mdn-Icon-pessoa mdn-Icon--sm"></em><span>Entrar</span></a></div></li></ul></div>
+</nav></div></div></header>
+<main class="proto-page"><div class="mdn-Container">
+<a class="mdn-Link mdn-Link--icon proto-back" href="index.html"><span class="mdn-Icon-esquerda mdn-Icon--sm" aria-hidden="true"></span> Voltar</a>
+<picture class="proto-ban3"><source media="(max-width:767px)" srcset="img/banner-mobile.webp"><img src="img/banner-desktop.webp" alt="Onde tem celebração tem Claro. Claro multi: 500 Mega e Pós 100 GB por R$ 129,90/mês. Oferta por tempo limitado." width="1920" height="420"></picture>
+<div class="proto-dots"><i></i><i></i><i></i><i></i><i></i></div>
+<p class="mdn-Text mdn-Text--body">Planos para você</p>
+<div class="proto-cats"><a class="proto-cat" href="vitrine-multi.html"><span class="mdn-Icon-computador-celular mdn-Icon--md proto-cat-ic" aria-hidden="true"></span><span class="proto-cat-t"><span class="proto-cat-n">Multi: Fibra + Pós pago</span><span class="proto-cat-s">Internet para casa e celular</span><span class="proto-cat-p">A partir de <b>R$ 129,90</b>/mês</span></span><span class="mdn-Icon-direita mdn-Icon--md proto-cat-ch" aria-hidden="true"></span></a><a class="proto-cat" href="vitrine-fibra.html"><span class="mdn-Icon-wifi mdn-Icon--md proto-cat-ic" aria-hidden="true"></span><span class="proto-cat-t"><span class="proto-cat-n">Internet Residencial</span><span class="proto-cat-s">Fibra com ultravelocidade</span><span class="proto-cat-p">A partir de <b>R$ 89,90</b>/mês</span></span><span class="mdn-Icon-direita mdn-Icon--md proto-cat-ch" aria-hidden="true"></span></a><a class="proto-cat" href="vitrine-controle.html"><span class="mdn-Icon-celular-5g mdn-Icon--md proto-cat-ic" aria-hidden="true"></span><span class="proto-cat-t"><span class="proto-cat-n">Controle</span><span class="proto-cat-s">Ofertas para navegar e falar muito</span><span class="proto-cat-p">A partir de <b>R$ 59,90</b>/mês</span></span><span class="mdn-Icon-direita mdn-Icon--md proto-cat-ch" aria-hidden="true"></span></a><a class="proto-cat" href="vitrine-pos.html"><span class="mdn-Icon-celular-5g mdn-Icon--md proto-cat-ic" aria-hidden="true"></span><span class="proto-cat-t"><span class="proto-cat-n">Pós pago</span><span class="proto-cat-s">Ofertas com bônus extras</span><span class="proto-cat-p">A partir de <b>R$ 164,90</b>/mês</span></span><span class="mdn-Icon-direita mdn-Icon--md proto-cat-ch" aria-hidden="true"></span></a><a class="proto-cat" href="vitrine-tv.html"><span class="mdn-Icon-tv-wifi mdn-Icon--md proto-cat-ic" aria-hidden="true"></span><span class="proto-cat-t"><span class="proto-cat-n">Planos de TV</span><span class="proto-cat-s">Streamings e os melhores canais</span><span class="proto-cat-p">A partir de <b>R$ 159,90</b>/mês</span></span><span class="mdn-Icon-direita mdn-Icon--md proto-cat-ch" aria-hidden="true"></span></a><a class="proto-cat" href="vitrine-celulares.html"><span class="mdn-Icon-celular mdn-Icon--md proto-cat-ic" aria-hidden="true"></span><span class="proto-cat-t"><span class="proto-cat-n">Celulares e Smartphones</span><span class="proto-cat-s">Aparelhos com ofertas especiais</span><span class="proto-cat-p">A partir de <b>R$ 799,90</b>/mês</span></span><span class="mdn-Icon-direita mdn-Icon--md proto-cat-ch" aria-hidden="true"></span></a><a class="proto-cat" href="vitrine-acessorios.html"><span class="mdn-Icon-fone-de-ouvido mdn-Icon--md proto-cat-ic" aria-hidden="true"></span><span class="proto-cat-t"><span class="proto-cat-n">Acessórios e eletrônicos</span><span class="proto-cat-s">Os melhores eletrônicos para você</span><span class="proto-cat-p">A partir de <b>R$ 359,90</b>/mês</span></span><span class="mdn-Icon-direita mdn-Icon--md proto-cat-ch" aria-hidden="true"></span></a></div>
+</div></main>
+<footer class="mdn-Footer mdn-Footer--default mdn-Footer--signature mdn-Footer--simple" role="contentinfo"><div class="mdn-Container"><div class="mdn-Footer-content"><div class="mdn-Footer-disclaimer">
+<p class="mdn-Text mdn-Text--body mdn-Text--xs mdn-Text--inverse"><a class="mdn-Footer-disclaimer-link" href="#" onclick="return false">Política de Privacidade</a><a class="mdn-Footer-disclaimer-link" href="#" onclick="return false">Portal de Privacidade</a></p>
+<p class="mdn-Text mdn-Text--body mdn-Text--xs mdn-Text--inverse"><strong>© 2026 Claro. Todos os direitos reservados <span class="mdn-Text-dash">- </span><br>CNPJ: 40.432.544/0001-47 <span class="mdn-Text-dash">- </span><br>Rua Henri Dunant, 780 - São Paulo - SP</strong></p></div>
+<div class="mdn-Footer-logo"><img class="mdn-Footer-logo-image" src="https://mondrian.claro.com.br/brands/nosvg/assinatura-claro.png" alt="Claro"></div></div></div></footer>
+<script src="https://mondrian.claro.com.br/vanilla/mondrian-vanilla-6.60.0.js"></script>
+</body></html>

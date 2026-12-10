@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="mdn-Theme mdn-Theme--claroLight">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acesso rápido – Minha Claro (protótipo)</title>
+<!-- Mondrian Vanilla via CDN. Breakpoints: os do próprio Mondrian (mobile < 768px) -->
+<link rel="stylesheet" href="https://mondrian.claro.com.br/vanilla/reset.css">
+<link rel="stylesheet" href="https://mondrian.claro.com.br/tokens/claro-tokens-latest.custom-properties.css">
+<link rel="stylesheet" href="https://mondrian.claro.com.br/vanilla/mondrian-vanilla-6.60.0.css">
+<link rel="stylesheet" href="https://mondrian.claro.com.br/icons/mondrian-icons-latest.css">
+<style>
+body{background:#f8f8f8}
+.proto-page{background:#f8f8f8}
+a.mdn-Button{text-decoration:none}
+.proto-red{color:#da291c}.proto-mprod .mdn-Card-middle--multi-list-infos>.mdn-Icon{margin-right:10px;flex:none}.proto-div{border:0;border-top:1px solid #e3e3e3;margin:14px 0}.proto-mprod .mdn-Heading{margin-bottom:2px}
+a.mdn-Button.mdn-Button--global,a.mdn-Button.mdn-Button--global:visited,a.mdn-Button.mdn-Button--global span{color:#000!important}
+a.mdn-Button.mdn-Button--primaryInverse,a.mdn-Button.mdn-Button--primaryInverse:visited,a.mdn-Button.mdn-Button--primaryInverse span,a.mdn-Button.mdn-Button--primaryInverse em{color:#da291c!important}
+.mdn-Menu-top{display:none!important}
+.mdn-Heading{line-height:1.15}
+a.mdn-Button.mdn-Button--secondaryInverse,a.mdn-Button.mdn-Button--secondaryInverse:visited,a.mdn-Button.mdn-Button--secondaryInverse span{color:#fff!important}
+.proto-back,.proto-back *{color:#000!important;text-decoration:none!important}
+.proto-cat-t,.proto-cat-t *{color:#000!important}
+.proto-cat-ch{color:#000!important}
+.proto-cat,.proto-cat *{text-decoration:none!important}
+.proto-white{background:#fff}
+.proto-hero{background:#b41e13;color:#fff;padding:48px 0}
+.proto-hero .grid{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center}
+.proto-hero .btns{display:flex;flex-direction:column;gap:16px}
+.proto-hero .cel{margin-top:20px;display:flex;gap:12px;align-items:center}
+.proto-panel{background:#fff;border-radius:16px;padding:16px;margin:-24px 0 24px;position:relative;display:grid;grid-template-columns:1fr 1.8fr;gap:28px}
+.proto-cpf{background:#f8f8f8;border-radius:12px;padding:20px}
+.proto-cpf .in{display:flex;border:1px solid #999;border-radius:8px;overflow:hidden;background:#fff;margin-top:12px}.proto-cpf .in span{flex:1;padding:12px}.proto-cpf .in i{background:#da291c;color:#fff;width:44px;display:grid;place-items:center;font-style:normal}
+.proto-assuntos .g{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+.proto-mini{border:1px solid #333;border-radius:12px;padding:14px;background:#fff}
+.proto-mini .mdn-Icon-estrela{color:#da291c}
+.proto-ban{border-radius:16px;min-height:180px;background:linear-gradient(110deg,#5a0b08,#a8160d 60%,#da291c);color:#fff;display:flex;align-items:center;padding:30px 40px;margin-bottom:24px}
+.proto-sec{background:#fff;border-radius:16px;padding:22px 26px;margin-bottom:20px}
+.proto-apps{background:#da291c;color:#fff;padding:28px 0;margin-top:20px}.proto-apps .b{display:inline-block;background:#000;color:#fff;border-radius:6px;padding:8px 14px;font-size:12px;margin:10px 10px 0 0}
+.proto-panel>*,.proto-hero .grid>*{min-width:0}
+html,body{overflow-x:clip}
+.proto-hint{animation:pulse 1.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(253,196,31,.9)}70%{box-shadow:0 0 0 12px rgba(253,196,31,0)}100%{box-shadow:0 0 0 0 rgba(253,196,31,0)}}
+.proto-note{position:fixed;right:14px;bottom:14px;background:#1a1a1a;color:#fff;font-size:12px;padding:8px 12px;border-radius:8px;z-index:99;opacity:.92;max-width:260px}
+@media(max-width:767px){.proto-hero{padding:28px 0 44px}.proto-hero .grid{grid-template-columns:1fr;gap:22px}.proto-panel{grid-template-columns:1fr}.proto-assuntos .g{display:flex;overflow-x:auto}.proto-mini{flex:none;width:160px}.proto-ban{padding:20px;min-height:120px}}
+</style>
+</head>
+<body class="mdn-Text mdn-Text--body">
+<header class="mdn-Menu mdn-Menu--public">
+<div class="mdn-Menu-main"><div class="mdn-Container"><nav class="mdn-Menu-content">
+<div class="mdn-Menu-content-left"><a class="mdn-Menu-logo-link" href="index.html" title="Início"><img class="mdn-Menu-logo" src="https://mondrian.claro.com.br/brands/horizontal/inverse/minha-claro.svg" alt="Logo da Claro"></a></div>
+<div class="mdn-Menu-content-right"><ul class="mdn-Menu-list"><li class="mdn-Menu-list-item mdn-Menu-list-item-button"><div class="mdn-Menu-list-item-link mdn-Menu-list-item-link-button"><a class="mdn-Button mdn-Button--primaryInverse mdn-Button--iconText mdn-Button--sm mdn-Menu-main-event mdn-Menu-main-action" href="#" onclick="return false"><em class="mdn-Icon-pessoa mdn-Icon--sm"></em><span>Entrar</span></a></div></li></ul></div>
+</nav></div></div></header>
+<main class="proto-page">
+<section class="proto-hero"><div class="mdn-Container"><div class="grid">
+<div><h1 class="mdn-Heading mdn-Heading--xl mdn-Heading--inverse">Entrar no Minha Claro</h1>
+<p class="mdn-Text mdn-Text--body mdn-Text--lg mdn-Text--inverse" style="margin-top:12px">Gerencie sua conta, acompanhe consumo, veja faturas e tenha acesso aos serviços da Claro.</p>
+<p class="cel mdn-Text mdn-Text--body mdn-Text--md mdn-Text--inverse"><span class="mdn-Icon-celular mdn-Icon--md" aria-hidden="true"></span>Acesso rápido com seu número de celular ou CPF</p></div>
+<div class="btns"><a class="mdn-Button mdn-Button--primaryInverse mdn-Button--lg mdn-Button--block" href="#" onclick="return false">Entrar no Minha Claro</a>
+<a class="mdn-Button mdn-Button--secondaryInverse mdn-Button--lg mdn-Button--block proto-hint" href="listagem.html">Ainda não é cliente? Conheça a Claro</a></div>
+</div></div></section>
+<div class="mdn-Container">
+<div class="proto-panel">
+<div class="proto-cpf"><p class="mdn-Text mdn-Text--body mdn-Text--sm mdn-Text--bold">Ou se preferir:</p><h2 class="mdn-Heading mdn-Heading--xs" style="margin:14px 0 6px">Consulte sem login</h2><p class="mdn-Text mdn-Text--body mdn-Text--sm">Veja sua fatura, saldo e consumo de internet digitando apenas o CPF.</p><div class="in"><span class="mdn-Text mdn-Text--body">CPF</span><i>›</i></div></div>
+<div class="proto-assuntos"><h2 class="mdn-Heading mdn-Heading--xs">Outros assuntos</h2><div class="g">
+<div class="proto-mini"><span class="mdn-Icon-estrela mdn-Icon--md"></span><p class="mdn-Text mdn-Text--body mdn-Text--md mdn-Text--bold">Fatura fácil</p><p class="mdn-Text mdn-Text--body mdn-Text--xs">Veja detalhes de sua fatura sem precisar de login</p></div>
+<div class="proto-mini"><span class="mdn-Icon-estrela mdn-Icon--md"></span><p class="mdn-Text mdn-Text--body mdn-Text--md mdn-Text--bold">Recarga fácil</p><p class="mdn-Text mdn-Text--body mdn-Text--xs">Recarregue um número Claro</p></div>
+<div class="proto-mini"><span class="mdn-Icon-estrela mdn-Icon--md"></span><p class="mdn-Text mdn-Text--body mdn-Text--md mdn-Text--bold">Confirmação de compra</p><p class="mdn-Text mdn-Text--body mdn-Text--xs">Fez um pedido na Claro? Confirme agora</p></div>
+</div></div></div>
+<div class="proto-ban"><span class="mdn-Heading mdn-Heading--lg mdn-Heading--inverse">Onde tem as melhores ofertas<br>de acessórios tem Claro</span></div>
+<div class="proto-sec"><h2 class="mdn-Heading mdn-Heading--xs">Outros canais Claro</h2></div>
+<div class="proto-sec"><h2 class="mdn-Heading mdn-Heading--xs">Ofertas</h2></div>
+</div>
+<div class="proto-apps"><div class="mdn-Container"><p class="mdn-Text mdn-Text--body mdn-Text--inverse">Aproveite para baixar o aplicativo Minha Claro</p><span class="b">▶ Google Play</span><span class="b"> App Store</span></div></div>
+</main>
+<footer class="mdn-Footer mdn-Footer--default mdn-Footer--signature mdn-Footer--simple" role="contentinfo"><div class="mdn-Container"><div class="mdn-Footer-content"><div class="mdn-Footer-disclaimer">
+<p class="mdn-Text mdn-Text--body mdn-Text--xs mdn-Text--inverse"><a class="mdn-Footer-disclaimer-link" href="#" onclick="return false">Política de Privacidade</a><a class="mdn-Footer-disclaimer-link" href="#" onclick="return false">Portal de Privacidade</a></p>
+<p class="mdn-Text mdn-Text--body mdn-Text--xs mdn-Text--inverse"><strong>© 2026 Claro. Todos os direitos reservados <span class="mdn-Text-dash">- </span><br>CNPJ: 40.432.544/0001-47 <span class="mdn-Text-dash">- </span><br>Rua Henri Dunant, 780 - São Paulo - SP</strong></p></div>
+<div class="mdn-Footer-logo"><img class="mdn-Footer-logo-image" src="https://mondrian.claro.com.br/brands/nosvg/assinatura-claro.png" alt="Claro"></div></div></div></footer>
+<div class="proto-note">Protótipo: só o botão “Ainda não é cliente? Conheça a Claro” navega.</div>
+<script src="https://mondrian.claro.com.br/vanilla/mondrian-vanilla-6.60.0.js"></script>
+</body></html>
