@@ -744,6 +744,12 @@
     .order-summary-title{margin-bottom:0;align-self:auto;}
     .cadastro-bottom-btn{display:block;}
   }
+
+  /* ===== Grade de canais colada logo após a descrição do produto de TV ===== */
+  .detalhes-grade{padding-top:0;}
+  .detalhes-description:has(+ .detalhes-grade){padding-bottom:20px;}
+  .pdp-section--grade{background:#fff;padding-top:0;}
+  .pdp-section:has(+ .pdp-section--grade){padding-bottom:20px;}
 </style>
 
 <style>
@@ -2334,32 +2340,34 @@
     var firstHtml =
       '<div class="detalhes-description">' +
         '<div class="detalhes-heading">' +
-          '<p class="detalhes-heading-label">' + first.nome + '</p>' +
-          '<p class="detalhes-heading-title">Descrição do produto</p>' +
+          '<p class="detalhes-heading-label">Descrição do produto</p>' +
+          '<p class="detalhes-heading-title">' + first.nome + '</p>' +
         '</div>' +
         (first.descricaoLonga ? '<div class="detalhes-body"><p>' + first.descricaoLonga.replace(/\n/g, '<br>') + '</p></div>' : '') +
         '<div class="detalhes-features">' + first.detalhesDestaques.map(function (f) {
           return '<div class="detalhes-feature"><div class="detalhes-feature-icon">' + iconHtml(f.icone) + '</div>' +
             '<div class="detalhes-feature-text"><p class="detalhes-feature-title">' + f.titulo + '</p><p class="detalhes-feature-desc">' + f.descricao + '</p></div></div>';
         }).join('') + '</div>' +
-      '</div>';
+      '</div>' +
+      (first.categoria === 'tv' ? '<div data-role="grade-slot"></div>' : '');
 
     if (products.length === 1) {
       group.innerHTML = firstHtml;
+      placeGradeAfterTv(group);
       return;
     }
 
     var extrasHtml = products.slice(1).map(function (p) {
       return '<div class="detalhes-description" data-role="desc-extra-item">' +
         '<div class="detalhes-heading">' +
-          '<p class="detalhes-heading-label">' + p.nome + '</p>' +
-          '<p class="detalhes-heading-title">Descrição do produto</p>' +
+          '<p class="detalhes-heading-label">Descrição do produto</p>' +
+          '<p class="detalhes-heading-title">' + p.nome + '</p>' +
         '</div>' +
         '<div class="detalhes-features">' + p.detalhesDestaques.map(function (f) {
           return '<div class="detalhes-feature"><div class="detalhes-feature-icon">' + iconHtml(f.icone) + '</div>' +
             '<div class="detalhes-feature-text"><p class="detalhes-feature-title">' + f.titulo + '</p><p class="detalhes-feature-desc">' + f.descricao + '</p></div></div>';
         }).join('') + '</div>' +
-      '</div>';
+      '</div>' + (p.categoria === 'tv' ? '<div data-role="grade-slot"></div>' : '');
     }).join('');
 
     group.innerHTML = firstHtml +
@@ -2369,6 +2377,17 @@
         '<span data-role="desc-toggle-text">Ver mais</span>' +
         '<i class="mdn-Icon-baixo mdn-Icon--md" data-role="desc-toggle-icon"></i>' +
       '</button>';
+    placeGradeAfterTv(group);
+  }
+
+  // A grade de canais fica sempre logo depois da descrição do produto de TV
+  // (1º produto de TV do pedido); os demais slots são descartados.
+  function placeGradeAfterTv(group) {
+    var grade = document.getElementById('gradeSection');
+    var slots = group.querySelectorAll('[data-role="grade-slot"]');
+    if (!grade || !slots.length) return;
+    slots[0].parentNode.replaceChild(grade, slots[0]);
+    for (var i = 1; i < slots.length; i++) slots[i].remove();
   }
 
   function toggleDescricaoExtra(btn) {

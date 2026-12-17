@@ -335,6 +335,12 @@
     .pdp-card{border-radius:24px;overflow:hidden;box-shadow:var(--shadow-1);padding-top:0;width:100%;}
     .pdp-section{padding:32px 48px;}
   }
+
+  /* ===== Grade de canais colada logo após a descrição do produto de TV ===== */
+  .detalhes-grade{padding-top:0;}
+  .detalhes-description:has(+ .detalhes-grade){padding-bottom:20px;}
+  .pdp-section--grade{background:#fff;padding-top:0;}
+  .pdp-section:has(+ .pdp-section--grade){padding-bottom:20px;}
 </style>
 </head>
 <body>
@@ -399,8 +405,8 @@
       <div class="pdp-section">
         <div class="detalhes-description">
           <div class="detalhes-heading">
-            <p class="detalhes-heading-label" id="descLabel"></p>
-            <p class="detalhes-heading-title">Descrição do produto</p>
+            <p class="detalhes-heading-label">Descrição do produto</p>
+            <p class="detalhes-heading-title" id="descLabel"></p>
           </div>
           <div class="detalhes-body" id="descBody"></div>
           <div class="detalhes-features" id="descFeatures"></div>
@@ -422,7 +428,7 @@
       </div>
 
       <!-- Grade de canais: só existe pra produtos de TV -->
-      <div class="pdp-section pdp-section--alt" id="gradeSection" hidden>
+      <div class="pdp-section pdp-section--grade" id="gradeSection" hidden>
         <div class="pdp-grade-card">
           <div class="detalhes-heading">
             <p class="detalhes-heading-title">Grade de canais</p>
